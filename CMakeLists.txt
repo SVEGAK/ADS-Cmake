@@ -19,6 +19,7 @@ add_subdirectory(main)                # подключаем дополните�
 add_subdirectory(lib_stack_on_mass)   # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_stack_on_mass
 add_subdirectory(lib_queue)   	      # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_queue
 add_subdirectory(lib_bitfield)        # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_bitfield
+add_subdirectory(lib_set)             # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_set
 
 option(BTEST "build test?" YES)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 

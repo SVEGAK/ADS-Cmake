@@ -6,8 +6,9 @@
 #include <algorithm>  // std::copy
 #include <cstddef>
 #include <iostream>
-#include <string>     // std::string
-#include <utility>    // std::swap
+#include <stdexcept>
+#include <string>   // std::string
+#include <utility>  // std::swap
 
 class BitField {
   unsigned int* _data;
@@ -17,8 +18,8 @@ class BitField {
 
   unsigned int get_mask(size_t pos);   // Получение маски
   size_t get_index(size_t pos) const;  // Преобразование позиции в индекс
-  size_t blocks(size_t bits) const;  // Динамическая функция вычисления числа
-                                     // блоков (фактически длины массива)
+  size_t blocks(size_t bits) const;    // Функция вычисления числа
+                                       // блоков (фактически длины массива)
 
  public:
   explicit BitField(size_t size = 0);
