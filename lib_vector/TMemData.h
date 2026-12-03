@@ -18,7 +18,7 @@ class TMemData {
   size_t _capacity;  // вместимость хранилища
 
  public:
-  TMemData(size_t size = 0);                // конструктор по размеру
+  explicit TMemData(size_t size = 0);       // конструктор по размеру
   TMemData(std::initializer_list<T> list);  // конструктор по списку
   TMemData(T* data, size_t size);           // конструктор инициализации
   TMemData(const TMemData& other);          // конструктор копирования
