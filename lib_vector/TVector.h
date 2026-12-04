@@ -105,7 +105,7 @@ class TVector {
         : _data(other._data),
           _pos(other._pos),
           _front(other._front),
-          _capacity(other._capacity) {}
+          _capacity(other._capacity) {} 
     Type& operator*() const {
       if ((_capacity == 0) || (_data == nullptr)) {
         throw std::logic_error(
