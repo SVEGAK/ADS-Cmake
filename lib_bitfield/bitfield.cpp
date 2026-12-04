@@ -74,7 +74,7 @@ bool BitField::get_bit(size_t pos) const {
     throw std::out_of_range("pos out of range");
   }
   size_t index = get_index(pos);
-  // unsigned int converts to bool implicitly (0 -> false, else true).
+
   return (_data[index] >> (pos % kBlockLength)) & 1u;
 }
 
