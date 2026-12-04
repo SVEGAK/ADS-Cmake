@@ -30,7 +30,7 @@ size_t BitField::get_index(size_t pos) const {
   return pos / kBlockLength;
 }
 
-size_t BitField::blocks(size_t bits) const {
+size_t BitField::blocks(size_t bits) const {    
   return (bits + kBlockLength - 1) / kBlockLength;
 }
 
@@ -76,6 +76,23 @@ bool BitField::get_bit(size_t pos) const {
   size_t index = get_index(pos);
 
   return (_data[index] >> (pos % kBlockLength)) & 1u;
+}
+
+void BitField::extend(size_t new_size) {
+  if (new_size == _size) return;
+  if (new_size < _size) {
+    throw std::logic_error("Extend size must be greater than current BF size.");
+  }
+  size_t new_blocks = (new_size + kBlockLength - 1) / kBlockLength;
+  size_t old_blocks = (_size + kBlockLength - 1) / kBlockLength;
+
+  unsigned int* new_data = new unsigned int[new_blocks]();  // нули
+  size_t copy_blocks = std::min(old_blocks, new_blocks);
+  std::copy(_data, _data + copy_blocks, new_data);
+
+  delete[] _data;
+  _data = new_data;
+  _size = new_size;
 }
 
 size_t BitField::size() const noexcept { return _size; }

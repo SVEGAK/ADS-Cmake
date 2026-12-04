@@ -20,7 +20,6 @@ class BitField {
   size_t get_index(size_t pos) const;  // Преобразование позиции в индекс
   size_t blocks(size_t bits) const;    // Функция вычисления числа
                                        // блоков (фактически длины массива)
-
  public:
   explicit BitField(size_t size = 0);
   BitField(const BitField& other);
@@ -30,7 +29,7 @@ class BitField {
   void set_bit(size_t pos);  // pos по контракту это index
   void reset_bit(size_t pos);
   bool get_bit(size_t pos) const;
-
+  void extend(size_t new_size); //Расширение, для set
   size_t size() const noexcept;  // Геттер мощности множества
 
   BitField& operator=(const BitField& other);
