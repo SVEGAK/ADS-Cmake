@@ -4,7 +4,7 @@
 
 #include <stdexcept>
 #include <string>
-
+#include <iostream>
 float division(int a, int b) {
   if (b == 0) {
     throw std::invalid_argument("Input Error: can't divide by zero!");
@@ -41,4 +41,26 @@ bool check_breckets(const std::string& expression) {
     return true;
   }
   return false;
+}
+
+Set Eratosthenes(size_t N) {
+  Set set(N);
+  for (size_t i = 2; i <= N; i++) {
+    set.insert(i);  // Заполняем множество 2..N
+  }
+  size_t p = 2;
+  while ((p*p) <= N) {
+    size_t i = p;
+    size_t cur = i * p;
+    while (cur <= N) {
+      cur = i * p;
+      if(set.is_member(cur)) {
+        set.erase(cur);
+      }
+      i++;
+    }
+    p++;
+    
+  }
+  return set;
 }

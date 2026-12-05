@@ -8,7 +8,7 @@
 #define EPSILON 0.000001
 
 #include <string>
-
+#include <iostream>
 #include "../lib_algorithms/algorithms.cpp"  // NOLINT(build/include)
 
 TEST(TestEasyExampleLib, can_div) {
@@ -75,5 +75,13 @@ TEST(TestCheckBreckets, extra_opened_brekets) {
   std::string input = "( [ { } ] ) (";
   EXPECT_FALSE(check_breckets(input));
 }
+TEST(TestEratosthenes, ExampleN) {
+  const size_t N = 22;
+  const std::string expected = "{ 2, 3, 5, 7, 11, 13, 17, 19 }";
 
+  std::ostringstream oss;
+  oss << Eratosthenes(N);
+
+  EXPECT_EQ(oss.str(), expected);
+}
 #endif  // ALGORITHMS_TESTS

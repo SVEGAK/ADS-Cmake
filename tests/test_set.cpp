@@ -191,5 +191,22 @@ TEST(SetInputTest, Basic) {
   EXPECT_FALSE(s.is_member(2));
   EXPECT_FALSE(s.is_member(4));
 }
+TEST(SetCastTest, ToBitField) {
+  BitField bf(4);
+  bf.set_bit(1);
+  bf.set_bit(3);
+  Set s(bf);
 
+  BitField back = s;  // operator BitField()
+  EXPECT_EQ(back.size(), 4u);
+  EXPECT_TRUE(back.get_bit(1));
+  EXPECT_TRUE(back.get_bit(3));
+  EXPECT_FALSE(back.get_bit(0));
+  EXPECT_FALSE(back.get_bit(2));
+
+  // и обратно: BitField → Set через конструктор
+  Set s2(back);
+  EXPECT_TRUE(s2.is_member(1));
+  EXPECT_TRUE(s2.is_member(3));
+}
 #endif  // SET_TESTS

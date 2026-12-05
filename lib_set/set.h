@@ -23,12 +23,15 @@
 
 class Set {
   BitField _bf;
+
  public:
   explicit Set(size_t size) : _bf(size) {};
   Set(const BitField& other) : _bf(other) {};
   Set(const Set& other) = default;
   Set(Set&& other) noexcept = default;
   ~Set() = default;
+
+  Set::operator BitField() const { return _bf; }
 
   void insert(size_t elem);
   void erase(size_t pos);
