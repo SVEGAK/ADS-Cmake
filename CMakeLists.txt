@@ -21,7 +21,9 @@ add_subdirectory(lib_queue)   	      # подключаем дополнител
 add_subdirectory(lib_bitfield)        # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_bitfield
 add_subdirectory(lib_doubly_linked_list)        # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_doubly_linked_list
 add_subdirectory(lib_disjoint_set_union)        # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_disjoint_set_union
-add_subdirectory(lib_set)             # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_set
+add_subdirectory(lib_set)             		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_set
+add_subdirectory(lib_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
+
 
 option(BTEST "build test?" YES)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 

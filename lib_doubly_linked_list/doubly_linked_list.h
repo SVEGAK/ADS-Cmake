@@ -16,7 +16,7 @@ struct Node {
       Node<T> _next = new Node<T>;
       std::copy(_next, next);
     }
-    if (next) {
+    if (prev) {
       Node<T> _prev = new Node<T>;
       std::copy(_prev, prev);
     }
@@ -53,8 +53,7 @@ class DoubleLinkedList {
       DoubleLinkedList();
     }
     if (data == nullptr) {
-      throw std::invalid_argument(
-          "List cannot be without data with size greater then zero.")
+      throw std::invalid_argument("List cannot be created by empty input list.")
     }
     _size = 0 for (size_t i = 0; i < _size; i++) { (*this).push_back(data[i]); }
     if (_size != size) {
