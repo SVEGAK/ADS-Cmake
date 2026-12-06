@@ -30,7 +30,9 @@ class List {
   void push_back(const T& elem);
   void push_front(const T& elem);
   void insert(const T& elem, size_t pos);
-
+  void erase_back();
+  void erase_front();
+  void erase_elem(size_t pos);
   bool is_empty() const { return (_head == nullptr); }
   void clear();
   List& operator=(List&& other) noexcept;
@@ -160,8 +162,8 @@ inline void List<T>::insert(const T& elem, size_t pos) {  // pos - 0.._size
   }
   Node<T>* cur = _head;
   Node<T>* prev = nullptr;
-  size_t i = 1;
-  while (i <= pos) {
+  size_t i = 0;
+  while (i < pos) {
     prev = cur;
     cur = prev->_next;
     i++;
@@ -171,11 +173,74 @@ inline void List<T>::insert(const T& elem, size_t pos) {  // pos - 0.._size
 }
 
 template <typename T>
+inline void List<T>::erase_back() {
+  if (is_empty()) {
+    throw std::logic_error("Cannot erase back from empthy list.");
+  }
+  if (_size > 1) {
+    Node<T>* under_tail = _head;
+    while (under_tail->_next != _tail) {
+      under_tail = under_tail->_next;
+    }
+    delete _tail;
+    under_tail->_next = nullptr;
+    _tail = under_tail;
+  } else {
+    delete _head;
+    _head = nullptr;
+    _tail = nullptr;
+  }
+  _size--;
+}
+
+template <typename T>
+inline void List<T>::erase_front() {
+  if (is_empty()) {
+    throw std::logic_error("Cannot erase front from empty list.");
+  }
+  if (_size > 1) {
+    Node<T>* new_head = _head->_next;
+    delete _head;
+    _head = new_head;
+  } else {
+    delete _head;
+    _head = nullptr;
+    _tail = nullptr;
+  }
+  _size--;
+}
+
+template <typename T>
+inline void List<T>::erase_elem(size_t pos) {
+  if (pos >= _size) {
+    throw std::out_of_range("Erase pos is out of range");
+  }
+  if (pos == 0) {
+    erase_front();
+    return;
+  }
+  if (pos == _size - 1) {
+    erase_back();
+    return;
+  }
+  Node<T>* cur = _head;
+  Node<T>* prev = nullptr;
+  size_t i = 0;
+  while (i < pos) {
+    prev = cur;
+    cur = prev->_next;
+    i++;
+  }
+  prev->_next = cur->_next;
+  delete cur;
+  _size--;
+}
+
+template <typename T>
 inline void List<T>::clear() {
   Node<T>* cur = _head;
   while (cur != nullptr) {
     Node<T>* next = cur->_next;
-    cur->_next = nullptr;
     delete cur;
     cur = next;
   }
