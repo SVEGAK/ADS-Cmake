@@ -30,7 +30,7 @@ class DoubleLinkedList {
 
   void push_back(const T& elem);
   void push_front(const T& elem);
-  void insert(const T& elem,size_t pos);
+  void insert(const T& elem, size_t pos);
 
   void erase_back();
   void erase_front();
@@ -96,7 +96,23 @@ class DoubleLinkedList {
       --(*this);
       return copy;
     }
-
+    Iterator& operator+=(int n) noexcept {
+      if (n > 0) {
+        for (int i = 0; i < n; ++i) ++(*this);
+      } else {
+        for (int i = 0; i < -n; ++i) --(*this);
+      }
+      return *this;
+    }
+    Iterator operator+(int n) const noexcept {
+      Iterator tmp(*this);
+      return tmp += n;
+    }
+    Iterator& operator-=(int n) noexcept { return (*this += -n); }
+    Iterator operator-(int n) const noexcept {
+      Iterator tmp(*this);
+      return tmp -= n;
+    }
     bool operator==(const Iterator& other) const noexcept {
       return _node == other._node;
     }
@@ -124,8 +140,8 @@ inline DoubleLinkedList<T>::DoubleLinkedList(const DoubleLinkedList& other)
 }
 
 template <typename T>
-inline DoubleLinkedList<T>::DoubleLinkedList(
-    DoubleLinkedList&& other) noexcept:_head(other._head),_tail(other._tail),_size(other._size) {
+inline DoubleLinkedList<T>::DoubleLinkedList(DoubleLinkedList&& other) noexcept
+    : _head(other._head), _tail(other._tail), _size(other._size) {
   other._head = nullptr;
   other._tail = nullptr;
   other._size = 0;
@@ -140,7 +156,8 @@ inline DoubleLinkedList<T>::DoubleLinkedList(std::initializer_list<T> list)
 }
 
 template <typename T>
-inline DoubleLinkedList<T>::DoubleLinkedList(size_t size, T* data): DoubleLinkedList() {
+inline DoubleLinkedList<T>::DoubleLinkedList(size_t size, T* data)
+    : DoubleLinkedList() {
   if (size) {
     if (data == nullptr) {
       throw std::invalid_argument(
@@ -177,7 +194,7 @@ inline void DoubleLinkedList<T>::push_front(const T& elem) {
   _size++;
 }
 template <typename T>
-inline void DoubleLinkedList<T>::insert(const T& elem,size_t pos) {
+inline void DoubleLinkedList<T>::insert(const T& elem, size_t pos) {
   if (pos == 0) {
     push_front(elem);
     return;
@@ -278,7 +295,6 @@ inline void DoubleLinkedList<T>::clear() {
   _tail = nullptr;
   _size = 0;
 }
-
 
 template <typename T>
 DoubleLinkedList<T>& DoubleLinkedList<T>::operator=(

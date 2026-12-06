@@ -73,7 +73,14 @@ class List {
       ++(*this);
       return copy;
     }
-
+    Iterator& operator+=(size_t n) noexcept {
+      for (size_t i = 0; i < n; i++) ++(*this);
+      return *this;
+    }
+    Iterator operator+(size_t n) const noexcept {
+      Iterator tmp(*this);
+      return tmp += n;
+    }
     bool operator==(const Iterator& other) const noexcept {
       return _node == other._node;
     }
