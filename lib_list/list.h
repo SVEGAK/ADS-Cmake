@@ -35,6 +35,7 @@ class List {
   void erase_elem(size_t pos);
   bool is_empty() const { return (_head == nullptr); }
   void clear();
+  size_t size() const noexcept{ return _size; }
   List& operator=(List&& other) noexcept;
   List& operator=(const List& other);
 

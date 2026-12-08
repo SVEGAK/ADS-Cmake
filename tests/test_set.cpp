@@ -10,15 +10,14 @@
 #include "../lib_set/set.cpp"
 #include "../lib_set/set.h"
 
-TEST(SetConstructorTest, BySize) {
+TEST(SetTests, BySize) {
   Set s(5);
   EXPECT_EQ(s.power(), 5u);
   for (size_t i = 0; i < 5; ++i) {
     EXPECT_FALSE(s.is_member(i));
   }
 }
-
-TEST(SetConstructorTest, ByBitField) {
+TEST(SetTests, ByBitField) {
   BitField bf(4);
   bf.set_bit(1);
   bf.set_bit(3);
@@ -30,50 +29,50 @@ TEST(SetConstructorTest, ByBitField) {
   EXPECT_FALSE(s.is_member(2));
 }
 
-TEST(SetInsertTest, InRange) {
+TEST(SetTests, InsertInRange) {
   Set s(5);
   s.insert(2);
   EXPECT_TRUE(s.is_member(2));
   EXPECT_EQ(s.power(), 5u);
 }
 
-TEST(SetInsertTest, OutOfRange) {
+TEST(SetTests, InsertOutOfRange) {
   Set s(3);
   EXPECT_NO_THROW(s.insert(10));
   EXPECT_TRUE(s.is_member(10));
   EXPECT_GE(s.power(), 11u);
 }
 
-TEST(SetEraseTest, InRange) {
+TEST(SetTests, EraseInRange) {
   Set s(5);
   s.insert(2);
   s.erase(2);
   EXPECT_FALSE(s.is_member(2));
 }
 
-TEST(SetEraseTest, OutOfRange) {
+TEST(SetTests, EraseOutOfRange) {
   Set s(3);
   EXPECT_THROW(s.erase(10), std::logic_error);
 }
 
-TEST(SetIsMemberTest, InRange) {
+TEST(SetTests, IsMemberInRange) {
   Set s(5);
   EXPECT_FALSE(s.is_member(2));
   s.insert(2);
   EXPECT_TRUE(s.is_member(2));
 }
 
-TEST(SetIsMemberTest, OutOfRange) {
+TEST(SetTests, IsMemberOutOfRange) {
   Set s(3);
   EXPECT_FALSE(s.is_member(10));
 }
 
-TEST(SetPowerTest, Basic) {
+TEST(SetTests, PowerBasic) {
   Set s(7);
   EXPECT_EQ(s.power(), 7u);
 }
 
-TEST(SetOperatorPlusTest, ElementAndSet) {
+TEST(SetTests, OperatorPlusElementAndSet) {
   Set s(5);
   Set s2 = s + 2;
   EXPECT_TRUE(s2.is_member(2));
@@ -94,7 +93,7 @@ TEST(SetOperatorPlusTest, ElementAndSet) {
   EXPECT_TRUE(a.is_member(2));
 }
 
-TEST(SetOperatorMinusTest, ElementAndSet) {
+TEST(SetTests, OperatorMinusElementAndSet) {
   Set s(5);
   s.insert(2);
   s.insert(3);
@@ -121,7 +120,7 @@ TEST(SetOperatorMinusTest, ElementAndSet) {
   EXPECT_FALSE(a.is_member(2));
 }
 
-TEST(SetOperatorMulTest, Set) {
+TEST(SetTests, OperatorMulSet) {
   Set a(5), b(5);
   a.insert(1);
   a.insert(2);
@@ -143,7 +142,7 @@ TEST(SetOperatorMulTest, Set) {
   EXPECT_FALSE(a.is_member(4));
 }
 
-TEST(SetUnaryMinusTest, Complement) {
+TEST(SetTests, UnaryMinusComplement) {
   Set s(5);
   s.insert(1);
   s.insert(3);
@@ -163,7 +162,7 @@ TEST(SetUnaryMinusTest, Complement) {
   EXPECT_FALSE(back.is_member(4));
 }
 
-TEST(SetOutputTest, Basic) {
+TEST(SetTests, OutputBasic) {
   Set s(5);
   s.insert(1);
   s.insert(3);
@@ -179,7 +178,7 @@ TEST(SetOutputTest, Basic) {
   EXPECT_EQ(out.find('4'), std::string::npos);
 }
 
-TEST(SetInputTest, Basic) {
+TEST(SetTests, InputBasic) {
   std::istringstream iss("{1, 3}");
   Set s(5);
   iss >> s;
@@ -191,7 +190,8 @@ TEST(SetInputTest, Basic) {
   EXPECT_FALSE(s.is_member(2));
   EXPECT_FALSE(s.is_member(4));
 }
-TEST(SetCastTest, ToBitField) {
+
+TEST(SetTests, CastToBitField) {
   BitField bf(4);
   bf.set_bit(1);
   bf.set_bit(3);
@@ -204,7 +204,7 @@ TEST(SetCastTest, ToBitField) {
   EXPECT_FALSE(back.get_bit(0));
   EXPECT_FALSE(back.get_bit(2));
 
-  // и обратно: BitField → Set через конструктор
+  // и обратно: BitField -> Set через конструктор
   Set s2(back);
   EXPECT_TRUE(s2.is_member(1));
   EXPECT_TRUE(s2.is_member(3));
