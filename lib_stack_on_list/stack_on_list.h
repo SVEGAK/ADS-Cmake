@@ -4,18 +4,18 @@
 #define LIB_STACK_ON_LIST_H_
 
 #include <exception>
+
 #include "../lib_list/list.h"
 
-//Stack on list - класс реализуется композицией с классом List
+// Stack on list - класс реализуется композицией с классом List
 template <typename T>
 class TStackOnList {
-  List<T> _data; //size хранится в List
+  List<T> _data;  // size хранится в List
 
  public:
-  TStackOnList(): _data(){};
-  TStackOnList(const TStackOnList& other)
-      : _data(other._data){};
-  ~TStackOnList() { _data.clear(); };
+  TStackOnList() : _data() {}
+  TStackOnList(const TStackOnList& other) : _data(other._data) {}
+  ~TStackOnList() { _data.clear(); }
 
   void push(const T&);
   T pop();
@@ -47,7 +47,7 @@ inline T& TStackOnList<T>::top() {
   if (is_empty()) {
     throw std::logic_error("Stack is empty!");
   }
-  return *(_data.begin());
+  return _data.front();
 }
 template <typename T>
 inline size_t TStackOnList<T>::size() const noexcept {
@@ -59,7 +59,7 @@ inline const T& TStackOnList<T>::top() const {
   if (is_empty()) {
     throw std::logic_error("Stack is empty!");
   }
-  return *(_data.begin());
+  return _data.front();
 }
 
 #endif  // LIB_STACK_ON_LIST_H_
