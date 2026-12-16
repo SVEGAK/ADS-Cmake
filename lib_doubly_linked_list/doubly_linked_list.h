@@ -42,16 +42,20 @@ class DoubleLinkedList {
   DoubleLinkedList& operator=(DoubleLinkedList&& other) noexcept;
   DoubleLinkedList& operator=(const DoubleLinkedList& other);
 
-  // Итератор
+// Итератор
   template <typename Type>
   class Iterator {
     Node<T>* _node;
-    Node<T>* _tail;
+    Node<T>* _tail;  // куда прыгать из nullptr 
+    bool _reverse;
 
    public:
-    Iterator(Node<T>* node = nullptr, Node<T>* tail = nullptr)
-        : _node(node), _tail(tail) {}
-    Iterator(const Iterator& other) : _node(other._node), _tail(other._tail) {}
+    Iterator(Node<T>* node = nullptr, Node<T>* tail = nullptr,
+             bool reverse = false)
+        : _node(node), _tail(tail), _reverse(reverse) {}
+
+    Iterator(const Iterator& other)
+        : _node(other._node), _tail(other._tail), _reverse(other._reverse) {}
 
     Type& operator*() const {
       if (_node == nullptr) {
@@ -69,7 +73,11 @@ class DoubleLinkedList {
 
     Iterator& operator++() noexcept {
       if (_node != nullptr) {
-        _node = _node->_next;
+        if (_reverse) {
+          _node = _node->_prev;
+        } else {
+          _node = _node->_next;
+        }
       }
       return *this;
     }
@@ -82,8 +90,14 @@ class DoubleLinkedList {
 
     Iterator& operator--() noexcept {
       if (_node != nullptr) {
-        if (_node->_prev != nullptr) {  // значит мы не на 1 элементе
-          _node = _node->_prev;
+        Node<T>* step = nullptr;
+        if (_reverse) {
+          step = _node->_next;
+        } else {
+          step = _node->_prev;
+        }
+        if (step != nullptr) {
+          _node = step;
         }
       } else {
         _node = _tail;
@@ -96,39 +110,59 @@ class DoubleLinkedList {
       --(*this);
       return copy;
     }
+
     Iterator& operator+=(int n) noexcept {
       if (n > 0) {
-        for (int i = 0; i < n; ++i) ++(*this);
+        for (int i = 0; i < n; i++) ++(*this);
       } else {
-        for (int i = 0; i < -n; ++i) --(*this);
+        for (int i = 0; i < -n; i++) --(*this);
       }
       return *this;
     }
+
     Iterator operator+(int n) const noexcept {
       Iterator tmp(*this);
       return tmp += n;
     }
+
     Iterator& operator-=(int n) noexcept { return (*this += -n); }
+
     Iterator operator-(int n) const noexcept {
       Iterator tmp(*this);
       return tmp -= n;
     }
+
     bool operator==(const Iterator& other) const noexcept {
-      return _node == other._node;
+      return _node == other._node && _reverse == other._reverse;
     }
+
     bool operator!=(const Iterator& other) const noexcept {
       return !(*this == other);
     }
   };
+
   using iterator = Iterator<T>;
   using const_iterator = Iterator<const T>;
 
-  inline iterator begin() { return iterator(_head, _tail); }
-  inline const_iterator begin() const { return const_iterator(_head, _tail); }
-  inline iterator end() {
-    return iterator(nullptr, _tail);
-  }  // end - за последним
-  inline const_iterator end() const { return const_iterator(nullptr, _tail); }
+  inline iterator begin() { return iterator(_head, _tail, false); }
+  inline const_iterator begin() const {
+    return const_iterator(_head, _tail, false);
+  }
+
+  inline iterator rbegin() { return iterator(_tail, _head, true); }
+  inline const_iterator rbegin() const {
+    return const_iterator(_tail, _head, true);
+  }
+
+  inline iterator end() { return iterator(nullptr, _tail, false); }
+  inline const_iterator end() const {
+    return const_iterator(nullptr, _tail, false);
+  }
+
+  inline iterator rend() { return iterator(nullptr, _head, true); }
+  inline const_iterator rend() const {
+    return const_iterator(nullptr, _head, true);
+  }
 };
 
 template <typename T>

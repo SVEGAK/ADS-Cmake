@@ -49,8 +49,7 @@ inline Set& Set::operator+=(const Set& other) {
   return (*this);
 }
 inline Set& Set::operator-=(const Set& other) {
-  BitField intersection((*this)._bf & other._bf);
-  (*this)._bf &= ~intersection;
+  (*this)._bf &= ~other._bf;
   return (*this);
 }
 inline Set& Set::operator*=(const Set& other) {

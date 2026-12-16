@@ -293,4 +293,30 @@ TEST(DoubleLinkedListTest, EraseElemMiddle) {
   EXPECT_EQ(i, 2);
 }
 
+
+TEST(DoubleLinkedListTest, RbeginIteratesBackwards) {
+  DoubleLinkedList<int> list{1, 2, 3};
+  int expected[] = {3, 2, 1};
+  size_t i = 0;
+  for (auto it = list.rbegin(); it != list.rend(); it++) {
+    EXPECT_EQ(*it, expected[i]);
+    i++;
+  }
+}
+
+TEST(DoubleLinkedListTest, RendIsDecrementable) {
+  DoubleLinkedList<int> list{1, 2, 3};
+  auto it = list.rbegin();
+  EXPECT_EQ(*it, 3);
+  ++it;
+  EXPECT_EQ(*it, 2);
+  ++it;
+  EXPECT_EQ(*it, 1);
+  ++it;
+  EXPECT_EQ(it, list.rend());
+  auto back = list.rend();
+  --back;
+  EXPECT_EQ(*back, 1);
+  EXPECT_EQ(list.rend(), list.rend());
+}
 #endif  // DOUBLY_LINKED_LIST_TESTS_
