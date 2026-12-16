@@ -1,6 +1,8 @@
 // Copyright 2026 SVEGAK/Novikov R
 #include "../lib_set/set.h"
 
+#include <algorithm>
+
 #ifndef LIB_SET_SET_CPP_
 #define LIB_SET_SET_CPP_
 
@@ -19,7 +21,7 @@ void Set::erase(size_t pos) {
   _bf.reset_bit(pos);
 }
 
-bool Set::is_member(size_t elem) const { 
+bool Set::is_member(size_t elem) const {
   if (elem >= power()) {
     return false;
   }
@@ -30,50 +32,50 @@ Set& Set::operator+=(size_t elem) {
   insert(elem);
   return *this;
 }
-inline Set& Set::operator-=(size_t elem) {
+Set& Set::operator-=(size_t elem) {
   erase(elem);
   return *this;
 }
-inline Set Set::operator+(size_t elem) const {
+Set Set::operator+(size_t elem) const {
   Set copy(*this);
   copy += elem;
   return copy;
 }
-inline Set Set::operator-(size_t elem) const {
+Set Set::operator-(size_t elem) const {
   Set copy(*this);
   copy -= elem;
   return copy;
 }
-inline Set& Set::operator+=(const Set& other) {
+Set& Set::operator+=(const Set& other) {
   (*this)._bf |= other._bf;
   return (*this);
 }
-inline Set& Set::operator-=(const Set& other) {
+Set& Set::operator-=(const Set& other) {
   (*this)._bf &= ~other._bf;
   return (*this);
 }
-inline Set& Set::operator*=(const Set& other) {
+Set& Set::operator*=(const Set& other) {
   (*this)._bf &= other._bf;
   return (*this);
 }
 
-inline Set Set::operator+(const Set& other) const {
+Set Set::operator+(const Set& other) const {
   Set copy(*this);
   copy += other;
   return copy;
 }
-inline Set Set::operator-(const Set& other) const {
+Set Set::operator-(const Set& other) const {
   Set copy(*this);
   copy -= other;
   return copy;
 }
-inline Set Set::operator*(const Set& other) const {
+Set Set::operator*(const Set& other) const {
   Set copy(*this);
   copy *= other;
   return copy;
 }
 
-inline Set Set::operator-() const noexcept {
+Set Set::operator-() const noexcept {
   Set copy(*this);
   copy._bf = ~copy._bf;
   return copy;

@@ -3,6 +3,7 @@
 #define QUEUE_ON_LIST_TESTS
 
 #ifdef QUEUE_ON_LIST_TESTS
+#include <algorithm>
 #include <stdexcept>
 
 #include "../lib_queue_on_list/queue_on_list.h"

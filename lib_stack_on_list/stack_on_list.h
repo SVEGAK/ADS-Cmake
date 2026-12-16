@@ -1,7 +1,7 @@
 // Copyright 2026 SVEGAK/Novikov R
 
-#ifndef LIB_STACK_ON_LIST_H_
-#define LIB_STACK_ON_LIST_H_
+#ifndef LIB_STACK_ON_LIST_STACK_ON_LIST_H_
+#define LIB_STACK_ON_LIST_STACK_ON_LIST_H_
 
 #include <exception>
 
@@ -62,4 +62,4 @@ inline const T& TStackOnList<T>::top() const {
   return _data.front();
 }
 
-#endif  // LIB_STACK_ON_LIST_H_
+#endif  // LIB_STACK_ON_LIST_STACK_ON_LIST_H_

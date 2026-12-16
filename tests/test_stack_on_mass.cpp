@@ -4,6 +4,7 @@
 #define STACK_ON_MASS_TESTS
 
 #ifdef STACK_ON_MASS_TESTS
+#include <algorithm>
 #include <string>
 
 #include "../lib_stack_on_mass/stack_on_mass.h"

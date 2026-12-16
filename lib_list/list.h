@@ -1,8 +1,9 @@
 // Copyright 2026 SVEGAK/Novikov R
 
-#ifndef LIB_LIST_H_
-#define LIB_LIST_H_
+#ifndef LIB_LIST_LIST_H_
+#define LIB_LIST_LIST_H_
 
+#include <algorithm>
 #include <initializer_list>
 #include <stdexcept>
 #include <utility>
@@ -24,7 +25,7 @@ class List {
   List(const List& other);
   List(List&& other) noexcept;
   List(std::initializer_list<T> list);
-  List(size_t size, T* data);
+  explicit List(size_t size, T* data);
   ~List() { clear(); }
 
   void push_back(const T& elem);
@@ -39,7 +40,7 @@ class List {
   const T& front() const { return _head->_data; }
   T& back() { return _tail->_data; }
   const T& back() const { return _tail->_data; }
-  size_t size() const noexcept{ return _size; }
+  size_t size() const noexcept { return _size; }
   List& operator=(List&& other) noexcept;
   List& operator=(const List& other);
 
@@ -49,7 +50,7 @@ class List {
     Node<T>* _node;
 
    public:
-    Iterator(Node<T>* node = nullptr) : _node(node) {}
+    explicit Iterator(Node<T>* node = nullptr) : _node(node) {}
     Iterator(const Iterator& other) : _node(other._node) {}
 
     Type& operator*() const {
@@ -284,4 +285,4 @@ inline List<T>& List<T>::operator=(const List& other) {
   return *this;
 }
 
-#endif  // LIB_LIST_H_
+#endif  // LIB_LIST_LIST_H_

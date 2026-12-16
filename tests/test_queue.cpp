@@ -3,6 +3,7 @@
 #define QUEUE_TESTS
 
 #ifdef QUEUE_TESTS
+#include <algorithm>
 #include <stdexcept>
 
 #include "../lib_queue/queue.h"

@@ -1,12 +1,13 @@
 // Copyright 2024 Marina Usova
 
+#include <iostream>
+
+#include "../lib_algorithms/algorithms.h"
+
 // #define EASY_EXAMPLE
 #ifdef EASY_EXAMPLE
 
 #include <iomanip>
-#include <iostream>
-
-#include "../lib_algorithms/algorithms.h"
 
 int main() {
   int a, b;
@@ -44,9 +45,6 @@ int main() {
 #define ERATOSTHENES_EXAMPLE
 #ifdef ERATOSTHENES_EXAMPLE
 
-#include <iostream>
-
-#include "../lib_algorithms/algorithms.h"
 #include "../lib_set/set.h"
 int main() {
   size_t n;

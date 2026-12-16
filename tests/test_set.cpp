@@ -5,9 +5,9 @@
 
 #ifdef SET_TESTS
 #include <sstream>
+#include <string>
 
 #include "../lib_bitfield/bitfield.h"
-#include "../lib_set/set.cpp"
 #include "../lib_set/set.h"
 
 TEST(SetTests, BySize) {

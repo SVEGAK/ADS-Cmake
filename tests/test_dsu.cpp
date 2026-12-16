@@ -14,11 +14,10 @@ TEST(DSU, SizeConstructor) {
 }
 
 TEST(DSU, SizeZeroThrowConstructor) {
-
   EXPECT_THROW(DSU d(0), std::logic_error);
 }
 
-TEST(DSU, UnionSimplePassed) { //Проверяются все 3 ветвления union_rank
+TEST(DSU, UnionSimplePassed) {  // Проверяются все 3 ветвления union_rank
   DSU d(10);
   d.union_rank(1, 3);
   EXPECT_EQ(d.find(1), 1);

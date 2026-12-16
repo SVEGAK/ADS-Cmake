@@ -29,7 +29,7 @@ class BitField {
   void set_bit(size_t pos);  // pos по контракту это index
   void reset_bit(size_t pos);
   bool get_bit(size_t pos) const;
-  void extend(size_t new_size); //Расширение, для set
+  void extend(size_t new_size);  // Расширение, для set
   size_t size() const noexcept;  // Геттер мощности множества
 
   BitField& operator=(const BitField& other);

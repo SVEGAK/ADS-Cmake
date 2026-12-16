@@ -5,6 +5,7 @@
 
 #ifdef STACK_ON_LIST_TESTS
 
+#include <algorithm>
 #include <string>
 
 #include "../lib_stack_on_list/stack_on_list.h"

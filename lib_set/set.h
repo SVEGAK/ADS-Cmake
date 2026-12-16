@@ -10,7 +10,7 @@
 // Класс множества.
 // Реализуется как композиция с классом BitField.
 //
-// TODO:
+// TODO(roman):
 //   - поле (объект BitField);
 //   - конструкторы (в т.ч. по битовому полю, копирования и перемещения);
 //   - деструктор;
@@ -25,8 +25,8 @@ class Set {
   BitField _bf;
 
  public:
-  explicit Set(size_t size) : _bf(size) {};
-  Set(const BitField& other) : _bf(other) {};
+  explicit Set(size_t size) : _bf(size) {}
+  explicit Set(const BitField& other) : _bf(other) {}
   Set(const Set& other) = default;
   Set(Set&& other) noexcept = default;
   ~Set() = default;
@@ -61,4 +61,4 @@ class Set {
   friend std::istream& operator>>(std::istream& is, Set& s);
 };
 
-#endif  // LIB_SET_H_
+#endif  // LIB_SET_SET_H_

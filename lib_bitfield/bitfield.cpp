@@ -30,7 +30,7 @@ size_t BitField::get_index(size_t pos) const {
   return pos / kBlockLength;
 }
 
-size_t BitField::blocks(size_t bits) const {    
+size_t BitField::blocks(size_t bits) const {
   return (bits + kBlockLength - 1) / kBlockLength;
 }
 

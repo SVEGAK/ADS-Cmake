@@ -1,7 +1,7 @@
 // Copyright 2026 SVEGAK/Novikov R
 
-#ifndef LIB_QUEUE_QUEUE_ON_LIST_H_
-#define LIB_QUEUE_QUEUE_ON_LIST_H_
+#ifndef LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_
+#define LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_
 
 #include <exception>
 
@@ -10,7 +10,7 @@ template <typename T>
 class TQueueOnList {
   List<T> _data;
  public:
-  TQueueOnList() : _data(){}
+  TQueueOnList() : _data() {}
   TQueueOnList(const TQueueOnList& other)
       : _data(other._data) {}
   ~TQueueOnList() { _data.clear(); }
@@ -77,4 +77,4 @@ inline bool TQueueOnList<T>::is_empty() const noexcept {
   return _data.is_empty();
 }
 
-#endif  // LIB_QUEUE_QUEUE_ON_LIST_H_
+#endif  // LIB_QUEUE_ON_LIST_QUEUE_ON_LIST_H_

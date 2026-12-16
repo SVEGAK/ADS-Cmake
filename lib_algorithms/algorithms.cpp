@@ -49,18 +49,17 @@ Set Eratosthenes(size_t N) {
     set.insert(i);  // Заполняем множество 2..N
   }
   size_t p = 2;
-  while ((p*p) <= N) {
+  while ((p * p) <= N) {
     size_t i = p;
     size_t cur = i * p;
     while (cur <= N) {
       cur = i * p;
-      if(set.is_member(cur)) {
+      if (set.is_member(cur)) {
         set.erase(cur);
       }
       i++;
     }
     p++;
-    
   }
   return set;
 }

@@ -1,8 +1,10 @@
 // Copyright 2026 SVEGAK/Novikov R
 
-#ifndef LIB_DOUBLY_LINKED_LIST_H_
-#define LIB_DOUBLY_LINKED_LIST_H_
+#ifndef LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_
+#define LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_
 
+#include <algorithm>
+#include <initializer_list>
 #include <stdexcept>
 #include <utility>
 
@@ -42,11 +44,11 @@ class DoubleLinkedList {
   DoubleLinkedList& operator=(DoubleLinkedList&& other) noexcept;
   DoubleLinkedList& operator=(const DoubleLinkedList& other);
 
-// Итератор
+  // Итератор
   template <typename Type>
   class Iterator {
     Node<T>* _node;
-    Node<T>* _tail;  // куда прыгать из nullptr 
+    Node<T>* _tail;  // куда прыгать из nullptr
     bool _reverse;
 
    public:
@@ -354,4 +356,4 @@ inline DoubleLinkedList<T>& DoubleLinkedList<T>::operator=(
   }
   return *this;
 }
-#endif  // LIB_DOUBLY_LINKED_LIST_H_
+#endif  // LIB_DOUBLY_LINKED_LIST_DOUBLY_LINKED_LIST_H_

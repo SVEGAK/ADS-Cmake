@@ -1,4 +1,4 @@
-﻿// Copyright 2026 SVEGAK/Novikov R
+// Copyright 2026 SVEGAK/Novikov R
 
 #ifndef LIB_VECTOR_TMEMDATA_H_
 #define LIB_VECTOR_TMEMDATA_H_
@@ -13,7 +13,7 @@ class TVector;
 
 template <typename T>
 class TMemData {
-  T* _data;          // хранилище данных
+  T* _data;  // хранилище данных
   size_t _size;      // размер заполненной части хранилища
   size_t _capacity;  // вместимость хранилища
 
