@@ -25,7 +25,7 @@ add_subdirectory(lib_set)             		# подключаем дополнит�
 add_subdirectory(lib_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
 add_subdirectory(lib_stack_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
 add_subdirectory(lib_queue_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
-
+add_subdirectory(lib_multistack)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
 option(BTEST "build test?" YES)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 
 if(BTEST)                             # если тесты подключены         
