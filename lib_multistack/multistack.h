@@ -1,7 +1,7 @@
 // Copyright 2026 SVEGAK/Novikov R
 
-#ifndef LIB_MULTISTACK_H_
-#define LIB_MULTISTACK_H_
+#ifndef LIB_MULTISTACK_MULTISTACK_H_
+#define LIB_MULTISTACK_MULTISTACK_H_
 
 #include <algorithm>
 #include <cstddef>
@@ -428,7 +428,6 @@ void Multistack<T>::push(const T& elem, size_t stack_num) {
       throw std::overflow_error("No free space for stack " +
                                 std::to_string(stack_num));
     }
-
   }
   _data[++_tops[stack_num]] = elem;
 }
@@ -533,4 +532,4 @@ inline bool Multistack<T>::is_stack_full(size_t n) const noexcept {
   }
   return true;
 }
-#endif  // LIB_MULTISTACK_H_
+#endif  // LIB_MULTISTACK_MULTISTACK_H_
