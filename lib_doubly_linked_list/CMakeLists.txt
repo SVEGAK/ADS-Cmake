@@ -1,0 +1,1 @@
+﻿create_project_lib(DS_DOUBLY_LINKED_LIST)
