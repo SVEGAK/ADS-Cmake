@@ -114,10 +114,8 @@ void Multistack<T>::repack(size_t stack_num) {
     std::vector<size_t> min_caps(_stacks_count);
     // Считаем размеры стеков и минимальную нужную им вместимость
     for (size_t i = 0; i < _stacks_count; i++) {
-      stack_sizes[i] =
-          static_cast<size_t>(_tops[i]) + 1 - _left_bottoms[i];
-      const size_t region_cap =
-          _right_bottoms[i] - _left_bottoms[i] + 1;
+      stack_sizes[i] = static_cast<size_t>(_tops[i]) + 1 - _left_bottoms[i];
+      const size_t region_cap = _right_bottoms[i] - _left_bottoms[i] + 1;
       if (stack_sizes[i] > 0) {
         min_caps[i] = stack_sizes[i];
       } else {  // Пустому стеку оставляем одну ячейку
@@ -129,13 +127,11 @@ void Multistack<T>::repack(size_t stack_num) {
     size_t right_slack = 0;
     // Свободный запас слева и справа от текущего стека
     for (size_t i = 0; i < stack_num; i++) {
-      const size_t region_cap =
-          _right_bottoms[i] - _left_bottoms[i] + 1;
+      const size_t region_cap = _right_bottoms[i] - _left_bottoms[i] + 1;
       left_slack += region_cap - min_caps[i];
     }
     for (size_t i = stack_num + 1; i < _stacks_count; i++) {
-      const size_t region_cap =
-          _right_bottoms[i] - _left_bottoms[i] + 1;
+      const size_t region_cap = _right_bottoms[i] - _left_bottoms[i] + 1;
       right_slack += region_cap - min_caps[i];
     }
 
@@ -161,13 +157,11 @@ void Multistack<T>::repack(size_t stack_num) {
       left_slack = 0;
       right_slack = 0;
       for (size_t i = 0; i < stack_num; i++) {
-        const size_t region_cap =
-            _right_bottoms[i] - _left_bottoms[i] + 1;
+        const size_t region_cap = _right_bottoms[i] - _left_bottoms[i] + 1;
         left_slack += region_cap - min_caps[i];
       }
       for (size_t i = stack_num + 1; i < _stacks_count; i++) {
-        const size_t region_cap =
-            _right_bottoms[i] - _left_bottoms[i] + 1;
+        const size_t region_cap = _right_bottoms[i] - _left_bottoms[i] + 1;
         right_slack += region_cap - min_caps[i];
       }
     }
@@ -205,8 +199,7 @@ void Multistack<T>::repack(size_t stack_num) {
         const int old_top = _tops[i];
         const size_t old_right = _right_bottoms[i];
         const size_t move = moves[i];
-        const size_t count =
-            static_cast<size_t>(old_top) + 1 - old_left;
+        const size_t count = static_cast<size_t>(old_top) + 1 - old_left;
         const size_t new_left = old_left - move;
         if (move > 0) {
           for (size_t k = 0; k < count; k++) {
@@ -255,12 +248,10 @@ void Multistack<T>::repack(size_t stack_num) {
         const size_t old_right = _right_bottoms[idx];
         const size_t move = moves[idx];
         const size_t grow = right_grow[idx];
-        const size_t count =
-            static_cast<size_t>(old_top) + 1 - old_left;
+        const size_t count = static_cast<size_t>(old_top) + 1 - old_left;
         if (move > 0) {
           for (size_t k = count; k > 0; k--) {
-            _data[old_left + move + k - 1] =
-                _data[old_left + k - 1];
+            _data[old_left + move + k - 1] = _data[old_left + k - 1];
           }
         }
         _left_bottoms[idx] = old_left + move;
