@@ -23,9 +23,10 @@ add_subdirectory(lib_doubly_linked_list)        # подключаем допо�
 add_subdirectory(lib_disjoint_set_union)        # подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_disjoint_set_union
 add_subdirectory(lib_set)             		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_set
 add_subdirectory(lib_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
-add_subdirectory(lib_stack_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
-add_subdirectory(lib_queue_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
-add_subdirectory(lib_multistack)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_list
+add_subdirectory(lib_stack_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_stack_on_list
+add_subdirectory(lib_queue_on_list)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_queue_on_list
+add_subdirectory(lib_multistack)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_multistack
+add_subdirectory(lib_expression)            		# подключаем дополнительный CMakeLists.txt из подкаталога с именем lib_expression
 option(BTEST "build test?" YES)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 
 if(BTEST)                             # если тесты подключены         
