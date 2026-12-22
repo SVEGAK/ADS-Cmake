@@ -7,6 +7,7 @@
 #include <iostream>
 #include <memory>
 #include <string>
+#include <utility>
 
 #include "../lib_expression/expression.h"
 
@@ -63,7 +64,8 @@ class CalculatorApp {
     }
     try {
       double result = _expression->calculate();
-      std::cout << "Результат: " << std::setprecision(15) << result << std::endl;
+      std::cout << "Результат: " << std::setprecision(15) << result
+                << std::endl;
     } catch (const std::exception& err) {
       std::cout << "Ошибка: " << err.what() << std::endl;
     }

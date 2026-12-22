@@ -77,7 +77,7 @@ int main() {
 #define CALCULATOR_EXAMPLE
 #ifdef CALCULATOR_EXAMPLE
 
-#include "calculator_app.h"
+#include "../main/calculator_app.h"
 int main() {
   system("chcp 65001");
   system("cls");

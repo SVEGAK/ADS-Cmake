@@ -52,11 +52,11 @@ class Expression {
   double variable_value(char name) const;  // Значение переменной по имени
 
  public:
-  explicit Expression(std::string user_expr);  // Конструктор: строка до парсинга
+  explicit Expression(std::string user_expr);  // Конструктор: исходная строка
 
   void parse();  // Построение списка лексем _expr из _expr_str
 
-  void set_var(const std::string& input);  // Задать одну переменную 
+  void set_var(const std::string& input);  // Задать одну переменную
 
   List<Lexem> reverse_polish_rec() const;  // Построить ОПЗ (не меняет _expr)
 

@@ -4,8 +4,10 @@
 
 #include <cctype>
 #include <cmath>
+#include <limits>
 #include <stdexcept>
 #include <string>
+#include <utility>
 
 #include "../lib_algorithms/algorithms.h"
 
@@ -143,8 +145,10 @@ double fn_log(double x) {
 
 double fn_ln(double x) { return ln_series(x); }
 
+using FunctionPtr = double (*)(double);
+
 // Возвращает указатель на реализацию функции по её имени или nullptr.
-double (*lookup_function(const std::string& name))(double) {
+FunctionPtr lookup_function(const std::string& name) {
   if (name == "sin") return fn_sin;
   if (name == "cos") return fn_cos;
   if (name == "tg") return fn_tg;
@@ -324,7 +328,7 @@ size_t Expression::parse_number(size_t pos) {
   while (pos < _expr_str.size()) {
     char c = _expr_str[pos];
     if (std::isdigit(static_cast<unsigned char>(c))) {
-      str_num += c; // Просто конкатенация двух строк
+      str_num += c;  // Просто конкатенация двух строк
     } else if ((c == '.' || c == ',') && !has_dot) {
       has_dot = true;
       str_num += '.';
@@ -497,7 +501,7 @@ double Expression::calculate() const {
         stack.push(lexem.value);
         break;
       case Variable:
-        stack.push(variable_value(lexem.name[0])); //Подставляем переменные
+        stack.push(variable_value(lexem.name[0]));  // Подставляем переменные
         break;
       case Operator: {
         if (stack.size() < 2) {
