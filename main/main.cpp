@@ -42,7 +42,7 @@ int main() {
 
 // Copyright 2026 SVEGAK/Novikov R
 
-#define ERATOSTHENES_EXAMPLE
+// #define ERATOSTHENES_EXAMPLE
 #ifdef ERATOSTHENES_EXAMPLE
 
 #include "../lib_set/set.h"
@@ -71,3 +71,19 @@ int main() {
 }
 
 #endif  // ERATOSTHENES_EXAMPLE
+
+// Copyright 2026 SVEGAK/Novikov R
+
+#define CALCULATOR_EXAMPLE
+#ifdef CALCULATOR_EXAMPLE
+
+#include "calculator_app.h"
+int main() {
+  system("chcp 65001");
+  system("cls");
+  CalculatorApp app;
+  app.run();
+  return 0;
+}
+
+#endif  // CALCULATOR_EXAMPLE

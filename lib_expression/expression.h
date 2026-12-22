@@ -44,18 +44,23 @@ class Expression {
   List<Lexem> _expr;
   TVector<std::pair<char, double>> _variables;
 
-  // Разбор отдельных частей строки. Возвращают позицию после разобранного
-  // фрагмента.
-  size_t parse_number(size_t pos);
-  size_t parse_word(size_t pos);
-  size_t parse_operator(size_t pos);
+  size_t parse_number(size_t pos);  // Разбор числа
+  size_t parse_word(size_t pos);  // Разбор буквенного имени
+  size_t parse_operator(size_t pos);  // Разбор оператора
+
+  bool has_variable(char name) const;  // Есть ли переменная в выражении
+  double variable_value(char name) const;  // Значение переменной по имени
 
  public:
-  // Принимает строку выражения от пользователя (текст до парсинга).
-  explicit Expression(std::string user_expr);
+  explicit Expression(std::string user_expr);  // Конструктор: строка до парсинга
 
-  // Строит список лексем _expr из _expr_str.
-  void parse();
+  void parse();  // Построение списка лексем _expr из _expr_str
+
+  void set_var(const std::string& input);  // Задать одну переменную 
+
+  List<Lexem> reverse_polish_rec() const;  // Построить ОПЗ (не меняет _expr)
+
+  double calculate() const;  // Вычислить выражение по ОПЗ
 
   const std::string& str() const noexcept { return _expr_str; }
   const List<Lexem>& lexems() const noexcept { return _expr; }
