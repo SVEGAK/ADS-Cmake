@@ -1,0 +1,5 @@
+﻿create_project_lib(DS_EXPRESSION)
+add_depend(DS_EXPRESSION Algorithms ../lib_algorithms)
+add_depend(DS_EXPRESSION DS_VECTOR ../lib_vector)
+add_depend(DS_EXPRESSION DS_LINKED_LIST ../lib_list)
+add_depend(DS_EXPRESSION DS_STACK_ON_LIST ../lib_stack_on_list)
