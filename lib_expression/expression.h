@@ -23,11 +23,11 @@ enum TypeLexem {
 };
 
 struct Lexem {
-  std::string name;
-  TypeLexem type;
-  double value;
-  int priority;
-  double (*function)(double);
+  std::string name;             // текст лексемы
+  TypeLexem type;               // тип лексемы
+  double value;                 // значение для Constant
+  int priority;                 // приоритет оператора/функции
+  double (*function)(double);   // реализация функции для Function
 
   Lexem(std::string _name, TypeLexem _type,
         double _value = std::numeric_limits<double>::max(), int _priority = -1,
@@ -40,9 +40,9 @@ struct Lexem {
 };
 
 class Expression {
-  std::string _expr_str;
-  List<Lexem> _expr;
-  TVector<std::pair<char, double>> _variables;
+  std::string _expr_str;                        // исходная строка выражения
+  List<Lexem> _expr;                            // лексемы в инфиксной форме
+  TVector<std::pair<char, double>> _variables;  // переменные: имя - значение
 
   size_t parse_number(size_t pos);  // Разбор числа
   size_t parse_word(size_t pos);  // Разбор буквенного имени
@@ -58,7 +58,7 @@ class Expression {
 
   void set_var(const std::string& input);  // Задать одну переменную
 
-  List<Lexem> reverse_polish_rec() const;  // Построить ОПЗ (не меняет _expr)
+  List<Lexem> reverse_polish_rec() const;  // Построить обратную польскую запись
 
   double calculate() const;  // Вычислить выражение по ОПЗ
 
