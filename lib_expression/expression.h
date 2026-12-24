@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <limits>
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -20,6 +21,22 @@ enum TypeLexem {
   Function,
   Operator,
   UnOperator
+};
+
+class ParseError : public std::invalid_argument {
+  size_t _position;  // 0-based позиция в строке
+
+  static std::string make_message(size_t position,
+                                  const std::string& message) {  // Текст
+    return "Ошибка в позиции " + std::to_string(position + 1) + ": " +
+           message;
+  }
+
+ public:
+  ParseError(size_t position, const std::string& message)
+      : std::invalid_argument(make_message(position, message)),
+        _position(position) {}
+  size_t position() const noexcept { return _position; }  // Позиция ошибки
 };
 
 struct Lexem {
@@ -52,7 +69,7 @@ class Expression {
   double variable_value(char name) const;  // Значение переменной по имени
 
  public:
-  explicit Expression(std::string user_expr); 
+  explicit Expression(std::string user_expr);
 
   void parse();  // Построение списка лексем _expr из _expr_str
 

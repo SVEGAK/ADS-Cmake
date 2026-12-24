@@ -158,7 +158,78 @@ TEST(ExpressionParseTests, NumberOnlyDotThrows) {
 
 TEST(ExpressionParseTests, NumberOverflowThrows) {
   Expression expression(std::string(400, '9'));
-  EXPECT_THROW(expression.parse(), std::out_of_range);
+  EXPECT_THROW(expression.parse(), ParseError);
+}
+
+TEST(ExpressionParseTests, ParseErrorContainsPositionAndMessage) {
+  Expression expression("1 2");
+  try {
+    expression.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 2u);
+    std::string message = err.what();
+    EXPECT_NE(message.find("Ошибка в позиции 3"), std::string::npos);
+    EXPECT_NE(message.find("Ожидается оператор"), std::string::npos);
+  }
+}
+
+TEST(ExpressionParseTests, BracketErrorPosition) {
+  Expression unclosed("((1+2)");
+  try {
+    unclosed.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 0u);
+  }
+
+  Expression mismatched("(]");
+  try {
+    mismatched.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 1u);
+  }
+}
+
+TEST(ExpressionParseTests, UnknownWordErrorPosition) {
+  Expression expression("1+foo");
+  try {
+    expression.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 2u);
+  }
+}
+
+TEST(ExpressionParseTests, NumberSecondDotErrorPosition) {
+  Expression expression("1.2.3");
+  try {
+    expression.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 3u);
+  }
+}
+
+TEST(ExpressionParseTests, FunctionMissingBracketErrorPosition) {
+  Expression expression("sin x");
+  try {
+    expression.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 4u);
+  }
+}
+
+TEST(ExpressionParseTests, EndOfExpressionErrorPosition) {
+  Expression expression("x^2 - 42 + 39 +- 8 *");
+  try {
+    expression.parse();
+    FAIL() << "ParseError expected";
+  } catch (const ParseError& err) {
+    EXPECT_EQ(err.position(), 19u);
+  }
 }
 
 TEST(ExpressionParseTests, SingleLetterVariable) {
@@ -185,7 +256,10 @@ TEST(ExpressionParseTests, UnknownFunctionThrows) {
   Expression expression("foo(1)");
   EXPECT_THROW(expression.parse(), std::invalid_argument);
 }
-
+TEST(ExpressionParseTests, IncorrectSinFunctionThrows) {
+  Expression expression("sin x )");
+  EXPECT_THROW(expression.parse(), std::invalid_argument);
+}
 TEST(ExpressionParseTests, OpenBracket) {
   Expression expression("(x+1)");
   expression.parse();

@@ -34,6 +34,13 @@ class CalculatorApp {
       candidate->parse();
       _expression = std::move(candidate);
       std::cout << "Выражение успешно разобрано." << std::endl;
+    } catch (const ParseError& err) {
+      const std::string prefix = "Выражение: ";
+      const size_t prefix_width = 11;  // Ширина префикса в колонках
+      std::cout << prefix << input << std::endl;
+      std::cout << std::string(prefix_width + err.position(), ' ') << "^"
+                << std::endl;
+      std::cout << err.what() << std::endl;
     } catch (const std::exception& err) {
       std::cout << "Ошибка: " << err.what() << std::endl;
     }
@@ -44,7 +51,7 @@ class CalculatorApp {
       std::cout << "Сначала создайте Expression (пункт 1)." << std::endl;
       return;
     }
-    std::cout << "Введите переменную (например, x = 7): ";
+    std::cout << "Введите ОДНУ переменную (например, x = 7): ";
     std::string input;
     if (!std::getline(std::cin, input)) {
       return;

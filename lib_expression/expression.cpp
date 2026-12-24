@@ -8,10 +8,48 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "../lib_algorithms/algorithms.h"
 
 namespace {  // Инкапсулируем все константы, необходимые методы
+
+// Позиция последнего непробельного символа строки.
+size_t last_non_space_position(const std::string& str) {
+  for (size_t i = str.size(); i > 0; i--) {
+    char c = str[i - 1];
+    if (c != ' ' && c != '\t') {
+      return i - 1;
+    }
+  }
+  return 0;
+}
+
+// Позиция первой ошибки в расстановке скобок.
+size_t find_bracket_error(const std::string& str) {
+  std::vector<std::pair<char, size_t>> stack;
+  for (size_t i = 0; i < str.size(); i++) {
+    char c = str[i];
+    if (c == '(' || c == '[' || c == '{') {
+      stack.push_back(std::make_pair(c, i));
+    } else if (c == ')' || c == ']' || c == '}') {
+      if (stack.empty()) {
+        return i;
+      }
+      char open = stack.back().first;
+      bool match = (open == '(' && c == ')') || (open == '[' && c == ']') ||
+                   (open == '{' && c == '}');
+      if (!match) {
+        return i;
+      }
+      stack.pop_back();
+    }
+  }
+  if (!stack.empty()) {
+    return stack.back().second;
+  }
+  return str.size();
+}
 
 // Приоритет бинарных операторов.
 int priority_of(char op) {
@@ -169,7 +207,7 @@ void Expression::parse() {  // Построение списка лексем
 
   // Проверка баланса скобок; пустая строка не проверяется.
   if (!_expr_str.empty() && !check_breckets(_expr_str)) {
-    throw std::invalid_argument("Некорректные скобки.");
+    throw ParseError(find_bracket_error(_expr_str), "Некорректные скобки.");
   }
 
   enum ParserState { ExpectOperand, AfterOperand, ExpectOpenBracket };
@@ -191,7 +229,7 @@ void Expression::parse() {  // Построение списка лексем
     // После имени функции всегда идёт открывающая скобка.
     if (state == ExpectOpenBracket) {
       if (c != '(') {
-        throw std::invalid_argument("После функции ожидается '('.");
+        throw ParseError(i, "После функции ожидается '('.");
       }
       _expr.push_back(Lexem("(", OpenBrecket));
       state = ExpectOperand;
@@ -216,8 +254,8 @@ void Expression::parse() {  // Построение списка лексем
       } else if (c == '+' || c == '-') {
         i = parse_operator(i);
       } else {
-        throw std::invalid_argument(
-            std::string("Ожидается операнд, получен символ: ") + c);
+        throw ParseError(
+            i, std::string("Ожидается операнд, получен символ: ") + c);
       }
     } else {  // AfterOperand
       if (c == '+' || c == '-' || c == '*' || c == '/' || c == '^') {
@@ -228,18 +266,20 @@ void Expression::parse() {  // Построение списка лексем
         i++;
       } else if (std::isdigit(static_cast<unsigned char>(c)) || c == '.' ||
                  std::isalpha(static_cast<unsigned char>(c)) || c == '(') {
-        throw std::invalid_argument("Ожидается оператор между операндами.");
+        throw ParseError(i, "Ожидается оператор между операндами.");
       } else {
-        throw std::invalid_argument(std::string("Неизвестный символ: ") + c);
+        throw ParseError(i, std::string("Неизвестный символ: ") + c);
       }
     }
   }
 
   if (state == ExpectOpenBracket) {
-    throw std::invalid_argument("После функции ожидается '('.");
+    throw ParseError(last_non_space_position(_expr_str),
+                     "После функции ожидается '('.");
   }
   if (seen_non_space && state != AfterOperand) {
-    throw std::invalid_argument("Ожидается операнд.");
+    throw ParseError(last_non_space_position(_expr_str),
+                     "Ожидается операнд.");
   }
 }
 
@@ -326,6 +366,7 @@ void Expression::set_var(const std::string& input) {
 }
 
 size_t Expression::parse_number(size_t pos) {
+  const size_t start = pos;
   std::string str_num;
   bool has_dot = false;
 
@@ -338,7 +379,7 @@ size_t Expression::parse_number(size_t pos) {
       str_num += '.';
     } else if (c == '.' || c == ',') {
       // Вторая точка или запятая в числе ошибка (например, "1.2.3").
-      throw std::invalid_argument("Некорректное число.");
+      throw ParseError(pos, "Некорректное число: повторный разделитель.");
     } else {
       break;
     }
@@ -346,15 +387,23 @@ size_t Expression::parse_number(size_t pos) {
   }
 
   if (str_num.empty() || str_num == ".") {
-    throw std::invalid_argument("Некорректное число.");
+    throw ParseError(start, "Некорректное число.");
   }
 
-  double value = std::stod(str_num);
+  double value = 0.0;
+  try {
+    value = std::stod(str_num);
+  } catch (const std::out_of_range&) {
+    throw ParseError(start, "Число вне диапазона double.");
+  } catch (const std::invalid_argument&) {
+    throw ParseError(start, "Некорректное число.");
+  }
   _expr.push_back(Lexem(str_num, Constant, value));
   return pos;
 }
 
 size_t Expression::parse_word(size_t pos) {
+  const size_t start = pos;
   std::string word;
   while (pos < _expr_str.size() &&
          std::isalpha(static_cast<unsigned char>(_expr_str[pos]))) {
@@ -367,7 +416,7 @@ size_t Expression::parse_word(size_t pos) {
   } else {
     double (*fn)(double) = lookup_function(word);
     if (fn == nullptr) {
-      throw std::invalid_argument("Неизвестное имя: " + word);
+      throw ParseError(start, "Неизвестное имя: " + word);
     }
     _expr.push_back(
         Lexem(word, Function, std::numeric_limits<double>::max(), 5, fn));
