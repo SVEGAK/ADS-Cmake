@@ -52,7 +52,7 @@ class Expression {
   double variable_value(char name) const;  // Значение переменной по имени
 
  public:
-  explicit Expression(std::string user_expr);  // Конструктор: исходная строка
+  explicit Expression(std::string user_expr); 
 
   void parse();  // Построение списка лексем _expr из _expr_str
 

@@ -167,9 +167,9 @@ Expression::Expression(std::string user_expr)
 void Expression::parse() {  // Построение списка лексем
   _expr.clear();
 
-  
-  if (!_expr_str.empty() && !check_breckets(_expr_str)) {// Проверка баланса скобок.
-    throw std::invalid_argument("Некорректные скобки."); // Пустая строка скип
+  // Проверка баланса скобок; пустая строка не проверяется.
+  if (!_expr_str.empty() && !check_breckets(_expr_str)) {
+    throw std::invalid_argument("Некорректные скобки.");
   }
 
   enum ParserState { ExpectOperand, AfterOperand, ExpectOpenBracket };
@@ -188,7 +188,8 @@ void Expression::parse() {  // Построение списка лексем
     }
     seen_non_space = true;
 
-    if (state == ExpectOpenBracket) { //После ключевого слова-функции всегда идет скобка
+    // После имени функции всегда идёт открывающая скобка.
+    if (state == ExpectOpenBracket) {
       if (c != '(') {
         throw std::invalid_argument("После функции ожидается '('.");
       }
@@ -378,14 +379,14 @@ size_t Expression::parse_operator(size_t pos) {
   char op = _expr_str[pos];
 
   // Унарный оператор, если слева нет операнда
-  bool unary = _expr.is_empty(); //До этого операнд не считали
+  bool unary = _expr.is_empty();  // Операнда ещё не было
   if (!unary) {
     TypeLexem prev = _expr.back().type;
     unary = (prev == Operator || prev == UnOperator || prev == OpenBrecket ||
              prev == Function);
   }
 
-  if (unary && (op == '+' || op == '-')) { //Лексем до нету - значит унарный
+  if (unary && (op == '+' || op == '-')) {  // Унарный оператор
     if (op == '+') {
       // Унарный плюс добавлять в список лексем незачем
       return pos + 1;
